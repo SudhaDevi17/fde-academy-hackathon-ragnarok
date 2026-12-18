@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaneSure claims desk assistant</title>
+<style>
+  :root { --ink:#1b1f24; --muted:#5f6b76; --line:#d9dee3; --accent:#0b6e63; --bg:#f7f8f9; --warn:#a33a1b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:820px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  p.sub { margin:0 0 20px; color:var(--muted); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  label { font-size:13px; color:var(--muted); display:block; margin-bottom:4px; }
+  select, input, textarea { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  textarea { width:100%; min-height:76px; resize:vertical; }
+  button { font:inherit; padding:9px 16px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--accent); }
+  button.rec { background:var(--warn); border-color:var(--warn); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-top:18px; }
+  .k { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:12px 0 4px; }
+  .k:first-child { margin-top:0; }
+  .val { font-size:20px; font-weight:600; }
+  ul { margin:0; padding-left:18px; }
+  .refused { color:var(--warn); font-weight:600; }
+  .status { color:var(--muted); font-size:14px; min-height:20px; margin-top:8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>LaneSure claims desk assistant</h1>
+  <p class="sub">Ask by typing or by voice. Every answer names the clause behind it. Fictional data for the RAGnarök hackathon.</p>
+  <div class="row">
+    <div><label for="role">Role</label>
+      <select id="role">
+        <option value="claims_executive">Claims executive</option>
+        <option value="claims_manager">Claims manager</option>
+        <option value="customer">Customer</option>
+      </select></div>
+    <div><label for="uid">User ID</label><input id="uid" value="ST-003" size="10"></div>
+    <div><label for="conv">Conversation</label><input id="conv" value="web-1" size="8"></div>
+  </div>
+  <label for="q">Question</label>
+  <textarea id="q">Does claim CL-26-0001886 need a physical survey?</textarea>
+  <div class="row" style="margin-top:10px">
+    <button id="ask">Ask</button>
+    <button id="mic" class="ghost" title="Speak your question">🎙 Speak</button>
+    <label style="display:flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="speak" checked> Read the answer aloud</label>
+  </div>
+  <div class="status" id="status"></div>
+  <div class="card" id="out" hidden>
+    <div class="k">Answer</div><div id="answer"></div>
+    <div class="k">Short answer</div><div class="val" id="value"></div>
+    <div class="k">Sources</div><ul id="sources"></ul>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+$("role").onchange = () => { $("uid").value = $("role").value === "customer" ? "CU-11738" : ($("role").value === "claims_manager" ? "ST-031" : "ST-003"); };
+async function ask() {
+  const q = $("q").value.trim(); if (!q) return;
+  $("status").textContent = "Thinking…";
+  try {
+    const r = await fetch("/ask", { method:"POST", headers:{ "content-type":"application/json" },
+      body: JSON.stringify({ question:q, user:{ id:$("uid").value.trim(), role:$("role").value }, conversation_id:$("conv").value.trim() || null }) });
+    const j = await r.json();
+    $("out").hidden = false;
+    $("answer").textContent = j.answer;
+    $("value").innerHTML = j.refused ? '<span class="refused">Declined</span>' : (j.value === null ? "—" : String(j.value));
+    $("sources").innerHTML = (j.sources || []).map(s => `<li>${s.replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</li>`).join("");
+    $("status").textContent = "";
+    if ($("speak").checked && "speechSynthesis" in window) {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(j.answer); u.lang = "en-IN"; speechSynthesis.speak(u);
+    }
+  } catch (e) { $("status").textContent = "Could not reach the assistant."; }
+}
+$("ask").onclick = ask;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SR) { $("mic").disabled = true; $("mic").title = "Voice input needs Chrome or Edge"; }
+else {
+  const rec = new SR(); rec.lang = "en-IN"; rec.interimResults = false;
+  rec.onresult = e => { $("q").value = e.results[0][0].transcript; ask(); };
+  rec.onend = () => { $("mic").classList.remove("rec"); $("mic").textContent = "🎙 Speak"; };
+  rec.onerror = () => { $("status").textContent = "Voice input stopped."; };
+  $("mic").onclick = () => { speechSynthesis.cancel(); rec.start(); $("mic").classList.add("rec"); $("mic").textContent = "Listening…"; $("status").textContent = "Listening…"; };
+}
+</script>
+</body>
+</html>
