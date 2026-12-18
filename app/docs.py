@@ -370,9 +370,34 @@ def load():
                 chunks.append(c)
         else:
             chunks.extend(chunk_doc(d))
+    annotate_endorsements(chunks)
     for i, c in enumerate(chunks):
         c.cid = i
     return docs, chunks
+
+
+def annotate_endorsements(chunks, today=None):
+    """Resolve the manual's register of endorsements (Annexure C) onto the sections it amends, so the clause a
+    reader retrieves already says which change is in force today, which was withdrawn and which is only proposed."""
+    from store import TODAY
+    today = today or TODAY
+    for reg in [c for c in chunks if c.doc.kind == "manual" and c.locator == "Annexure C"]:
+        t = re.sub(r"\s+", " ", reg.text)
+        rows = re.findall(r"E-\s?(\d{2}) (\S+(?: [A-Z])?) (.*?) (\d{1,2} \w+ \d{4}) (Approved|Withdrawn on \d{1,2} \w+ \d{4}|Proposed, not approved)", t)
+        for num, amends, change, eff, status in rows:
+            eff_iso = parse_date(eff)
+            if status == "Approved" and eff_iso and eff_iso <= today:
+                note = f"[IN FORCE: endorsement E-{num} (Annexure C), Approved, effective {eff}: {change} This replaces the text above where they differ.]"
+            elif status == "Approved":
+                note = f"[NOT YET IN FORCE: endorsement E-{num} (Annexure C) takes effect on {eff}: {change}]"
+            elif status.startswith("Withdrawn"):
+                note = f"[NO EFFECT: endorsement E-{num} (Annexure C) was {status.lower()}: {change}]"
+            else:
+                note = f"[NO EFFECT: endorsement E-{num} (Annexure C) is proposed, not approved (section 2.4): {change}]"
+            target = amends if amends.startswith("Annexure") else f"section {amends}"
+            for c in chunks:
+                if c.doc is reg.doc and c.locator == target:
+                    c.text += "\n" + note
 
 
 def doc_by_kind(docs, kind):
