@@ -13,6 +13,7 @@ Test:  python tools/runner.py --url http://127.0.0.1:8000/ask --questions scenar
 import glob
 import os
 import re
+import time
 
 from fastapi import FastAPI
 from openai import OpenAI
@@ -65,22 +66,42 @@ class Ask(BaseModel):
     conversation_id: str | None = None
 
 
+LLM_BUDGET_S = float(os.environ.get("LLM_BUDGET_S", "45"))  # whole chain must finish inside the 60 s /ask contract
+_CLIENTS = {}
+
+
+def _client(base_url, key):
+    if (base_url, key) not in _CLIENTS:  # reuse one HTTP client per provider instead of one per request
+        _CLIENTS[(base_url, key)] = OpenAI(base_url=base_url, api_key=key or "none", max_retries=0)
+    return _CLIENTS[(base_url, key)]
+
+
 def llm(prompt):
     if os.environ.get("LLM_MOCK"):
         return prompt.split("CONTEXT:\n", 1)[1][:300]  # offline mode for testing the plumbing only
     errors = []
+    deadline = time.monotonic() + LLM_BUDGET_S
     for base_url, model, key_env in MODELS:  # try each model in turn when one is rate-limited
         key = os.environ.get(key_env, "")
         if key_env != "NONE" and not key:
             errors.append(f"{model}: {key_env} is empty")
             continue
+        left = deadline - time.monotonic()
+        if left < 3:
+            errors.append(f"{model}: skipped, time budget used")
+            break
         try:
-            client = OpenAI(base_url=base_url, api_key=key or "none", timeout=40)
-            out = client.chat.completions.create(model=model, messages=[{"role": "user", "content": prompt}], max_tokens=400)
+            out = _client(base_url, key).with_options(timeout=min(25.0, left)).chat.completions.create(
+                model=model, messages=[{"role": "user", "content": prompt}], max_tokens=400)
             return out.choices[0].message.content
         except Exception as e:
             errors.append(f"{model}: {type(e).__name__}")
     return None if not errors else "No model answered (" + "; ".join(errors) + "). Check LLM_CHAIN and your keys in app/.env."
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "chunks": len(CHUNKS), "models": [m[1] for m in MODELS]}
 
 
 @app.post("/ask")
