@@ -1,0 +1,8 @@
+/RAGnarok_Participant_Pack.pdf
+app/.env
+.env
+.venv/
+__pycache__/
+*.pyc
+answers.jsonl
+.DS_Store
