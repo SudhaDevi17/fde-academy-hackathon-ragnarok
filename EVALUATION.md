@@ -4,7 +4,7 @@ All numbers below were measured on 19 December 2026 between 3 AM and 4:15 AM IST
 
 ## Scorecard
 
-**110 of 110 checked points** on the live URL (Cloud Run revision `lanesure-claims-assistant-00003`), from [SCORECARD.md](SCORECARD.md): Level 1 7/7, Level 2 28/28, Level 3 51/51, Level 4 24/24. Voice (D9, 4 points) is shown in the video.
+**110 of 110 checked points** on the live URL (Cloud Run revision `lanesure-claims-assistant-00005`, re-run at 04:30 with Groq's free quota used up, so every answer came from the Gemini fallback), from [SCORECARD.md](SCORECARD.md): Level 1 7/7, Level 2 28/28, Level 3 51/51, Level 4 24/24. Voice (D9, 4 points) is shown in the video.
 
 No checked scenario fails. How the score moved during the night:
 
@@ -16,6 +16,7 @@ No checked scenario fails. How the score moved during the night:
 | 03:10 | Plus duplicate collapse across v3/v4/v5 and bulletins, and links from "Schedule A of the wording" | 110 / 110 |
 | 03:35 | First live deploy | 104 / 110 (E7: SIU password not attached; F1: model missed endorsement E-07) |
 | 03:45 | Endorsements resolved at ingestion, SIU secret attached, redeployed | **110 / 110 live** |
+| 04:30 | Final redeploy; Groq daily quota exhausted, all answers from Gemini 2.5 Flash | **110 / 110 live** |
 
 **A caution we hold ourselves to:** the 53 kit questions were visible while we built, so 110/110 overstates how the assistant does on questions it has not seen. That is why the next two sections test questions we wrote ourselves.
 
@@ -66,7 +67,7 @@ python tools/runner.py --url http://127.0.0.1:8000/ask --questions eval/question
 python tools/score.py --key eval/key.jsonl --answers eval_answers.jsonl --scorecard eval/SCORECARD_own.md
 ```
 
-Result: **33 of 33 points (16 of 16 questions)** after one fix; **31 of 33** before it. The failure: "Which role **signs off** the payable amount?" was routed to the payout tool, because the router only knew "approve". The fix widened the authority route to "sign off", "sanction" and "which role". It is the clearest sign of the router's limit: a rule-based router fails on wording it has not seen (see DECISIONS, decision 3).
+Result: **33 of 33 points (16 of 16 questions)**, local and live, after two fixes. First, a routing fix (31 → 33). The failure: "Which role **signs off** the payable amount?" was routed to the payout tool, because the router only knew "approve". The fix widened the authority route to "sign off", "sanction" and "which role". It is the clearest sign of the router's limit: a rule-based router fails on wording it has not seen (see DECISIONS, decision 3). Second, on live with Groq rate-limited, the Hinglish question T15 ("if my policy starts today, how many hours to report a claim?") got "no such rule": the weaker rewrite found manual 3.1, which points to "clause F1 of the governing wording", but links were only followed from the top 5 hits and 3.1 was 7th. Links are now followed from every top hit, and references to wording clauses from other documents lead to the wording in force.
 
 ## One improvement you measured
 
@@ -76,6 +77,7 @@ Result: **33 of 33 points (16 of 16 questions)** after one fix; **31 of 33** bef
 | Collapse duplicate clauses across wording versions and bulletins, follow "Schedule A of the wording" | 103 / 110 | 110 / 110 | Yes |
 | Rewrite only non-English questions | 110 / 110, 39 s per run | 110 / 110, 21 s per run (after a prompt rule fixed an A4 regression to 108) | Yes |
 | Own tests: widen authority routing | 31 / 33 | 33 / 33 | Yes |
+| Own tests on live, Gemini only: follow "clause F1 of the governing wording" from manual 3.1 to the wording in force, from all 8 top hits (not 5) | 31 / 33 (T15, a Hinglish question, got "no rule") | 33 / 33; recall@5 unchanged at 92% | Yes |
 
 ## Anything else you measured
 
@@ -85,11 +87,11 @@ Result: **33 of 33 points (16 of 16 questions)** after one fix; **31 of 33** bef
 |---|---|
 | Model calls | 19 for 53 questions, **0.36 per question** |
 | Questions answered with no model call | 34 of 53 (status, amounts, authority, intimation, garages, masking, refusals, media facts) |
-| Fallbacks to the next model in the chain | 38 (Groq per-minute limits under a burst; Gemini answered) |
+| Fallbacks to the next model in the chain | 38 in the first runs (Groq per-minute limits under a burst). In the final live run Groq's free daily quota was used up: 54 fallbacks for 27 answers, all from Gemini, and the score stayed 110 / 110 |
 | Repeat run of the same 53 questions | 0 model calls (prompt cache) |
 | Vision and speech-to-text | 9 calls, once, ever: results cached by file hash in `app/cache/` |
 | Money spent | ₹0: Groq, Gemini and OpenRouter free tiers, Cloud Run free credits |
 
-**Answer time** (local, one full run): median **3 ms** (deterministic routes), 90th percentile **1.0 s**, slowest **1.8 s**; the live run of 53 questions took 40 s. The whole model chain shares one 45-second budget, inside the 60-second contract.
+**Answer time** (local, one full run): median **3 ms** (deterministic routes), 90th percentile **1.0 s**, slowest **1.8 s**; the final live run of 53 questions took 28 s (median 287 ms, 90th percentile 1.1 s, slowest 1.5 s). The whole model chain shares one 45-second budget, inside the 60-second contract.
 
 **Ingestion accuracy:** we checked every vision and Whisper transcription by eye against the original: the struck-through odometer figure and the corrected one, the chat time, the call date (9 December), the rate table image, both scanned circulars, the authorisation letter, and the fax (body correctly marked illegible). Whisper misheard "LaneSure" as "LaneShare" and "Tata" as "Tatin"; neither affects an answer.

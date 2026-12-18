@@ -21,4 +21,4 @@
 | T15 Agar meri policy aaj shuru hui hai toh c | 2 | 2 of 2 | Yes | right answer, with a source |
 | T16 Under the 2027 rate card addendum, what  | 3 | 3 of 3 | Yes | right answer, with a source |
 
-Median answer time: 3 ms. Made with `tools/score.py`.
+Median answer time: 333 ms. Made with `tools/score.py`.
