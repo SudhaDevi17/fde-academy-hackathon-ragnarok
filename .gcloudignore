@@ -12,3 +12,4 @@ answers.jsonl
 /RAGnarok_Participant_Pack.pdf
 .DS_Store
 scenarios/key.jsonl
+answers_*.jsonl

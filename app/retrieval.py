@@ -28,6 +28,18 @@ def toks(s):
     return out
 
 
+REWRITE = ("Rewrite this insurance claims-desk question as an English search query for a motor insurer's policy documents. "
+           "Expand abbreviations and everyday words into the formal terms a policy wording uses (RC = registration certificate, "
+           "zero dep or Nil Dep = Nil Depreciation add-on, NCB = No Claim Bonus, report = intimate, write-off = constructive total loss, "
+           "towed or flatbed = towing). Reply with the query only, one line.\nQuestion: ")
+
+
+def expand_query(q, llm):
+    """The question plus a model's rewrite into the documents' own vocabulary (one short call; the question is kept)."""
+    rw = llm(REWRITE + q, 120) if llm else None
+    return q + " " + rw.strip() if rw else q
+
+
 def describe(ch):
     d = ch.doc
     bits = [d.kind.replace("_", " ")]
@@ -94,6 +106,19 @@ class Index:
             if term in t.lower() and dc is not c:
                 out.append(dc)
         return out
+
+    def search_fused(self, q, expanded, k=8):
+        """Search the question as asked and as rewritten, then merge the two rankings by reciprocal rank fusion,
+        so a rewrite can add the formal term without pushing out what the plain question already found."""
+        if not expanded or expanded == q:
+            return self.search(q, k)
+        a, b = self.search(q, k), self.search(expanded, k)
+        score = {}
+        for lst in (a, b):
+            for r, c in enumerate(lst):
+                score[c.cid] = score.get(c.cid, 0) + 1 / (60 + r)
+        byid = {c.cid: c for c in a + b}
+        return [byid[i] for i in sorted(score, key=lambda i: -score[i])]
 
     def search(self, q, k=8):
         if not self.bm:

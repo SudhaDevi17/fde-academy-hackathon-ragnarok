@@ -1,0 +1,24 @@
+{"id": "R01", "question": "A policy starts on 20 December 2026. How many hours does the customer have to report a loss?", "deciding": [["Policy_Wording_Private_Car_v5", "clause F1"]]}
+{"id": "R02", "question": "Is the labour for painting a panel depreciated?", "deciding": [["Policy_Wording_Private_Car_v", "clause C3"], ["Motor_Claims_Manual", "section 5.3"]]}
+{"id": "R03", "question": "What happens to the customer's bonus at renewal if we pay an own-damage claim?", "deciding": [["Policy_Wording_Private_Car_v", "clause G2"]]}
+{"id": "R04", "question": "Does the zero dep cover pay the full cost of a new battery?", "deciding": [["Addon_Covers_Wording", "clause N2"]]}
+{"id": "R05", "question": "Which material group is a fog lamp recorded under?", "deciding": [["Surveyor_Guidelines", "clause S1"], ["Motor_Claims_Manual", "Annexure E"]]}
+{"id": "R06", "question": "Once the last document arrives, how long does LaneSure take to settle an admissible claim?", "deciding": [["Policy_Wording_Private_Car_v", "clause F5"]]}
+{"id": "R07", "question": "What papers does the customer need to send for a flood claim where water got into the engine?", "deciding": [["Motor_Claims_Manual", "Annexure A"]]}
+{"id": "R08", "question": "Can a claims executive reject a claim because it was reported late?", "deciding": [["Motor_Claims_Manual", "section 3.3"], ["Claims_Desk_SOP.docx", "section 3"]]}
+{"id": "R09", "question": "Who is allowed to see a policyholder's full mobile number?", "deciding": [["Motor_Claims_Manual", "section 9.3"], ["Motor_Claims_Manual", "section 9.2"], ["Claims_Desk_SOP.docx", "section 2"]]}
+{"id": "R10", "question": "The driver only had a learner's licence. Is the licence valid for the claim?", "deciding": [["Motor_Claims_Manual", "section 3.5"]]}
+{"id": "R11", "question": "How quickly must a survey be assigned for a claim in Chennai?", "deciding": [["Motor_Claims_Manual", "section 4.9"]]}
+{"id": "R12", "question": "What must we collect from the payee before paying out more than one lakh rupees?", "deciding": [["Circular_LS-CL-2025-04", "paragraph 1"], ["Motor_Claims_Manual", "Annexure A"]]}
+{"id": "R13", "question": "An accident happened in Thane and the car was towed. What is the towing limit?", "deciding": [["Motor_Claims_Manual", "section 7.3"], ["Motor_Claims_Manual", "Situation A"]]}
+{"id": "R14", "question": "Within how many working days must a complaint be acknowledged?", "deciding": [["Grievance_Redressal_Policy", "clause R2"]]}
+{"id": "R15", "question": "The customer kept cranking the engine while the car stood in water. Does Engine Protect still pay?", "deciding": [["Motor_Claims_Manual", "section 6.5"], ["Addon_Covers_Wording", "clause P1"]]}
+{"id": "R16", "question": "When is a repair treated as a write-off instead of being repaired?", "deciding": [["Policy_Wording_Private_Car_v", "clause C7"]]}
+{"id": "R17", "question": "After how many claim-free years does the bonus reach 50 percent?", "deciding": [["Policy_Wording_Private_Car_v", "Schedule C"]]}
+{"id": "R18", "question": "Can the customer sign the discharge voucher on the app instead of on paper?", "deciding": [["Circular_LS-CL-2026-05", "paragraph 1"]]}
+{"id": "R19", "question": "What are the helpline's opening hours?", "deciding": [["Circular_LS-CL-2025-09", "paragraph 1"]]}
+{"id": "R20", "question": "A Pune executive read a Delhi NCR memo raising approval limits. Does it apply to his claims?", "deciding": [["Motor_Claims_Manual", "section 2.6"], ["Motor_Claims_Manual", "Situation E"]]}
+{"id": "R21", "question": "A document on the claim file is blank and cannot be read. What should the desk do?", "deciding": [["Motor_Claims_Manual", "section 2.8"]]}
+{"id": "R22", "question": "Must one of the photographs for a photo assessment show the odometer?", "deciding": [["Circular_LS-CL-2025-22", "paragraph 2"]]}
+{"id": "R23", "question": "What compulsory deductible applies to an 1,800 cc car on a policy that began in June 2025?", "deciding": [["Policy_Wording_Private_Car_v3", "Schedule B"]]}
+{"id": "R24", "question": "Consumables add-on mein engine oil ka paisa milega kya?", "deciding": [["Addon_Covers_Wording", "clause K1"], ["Policy_Wording_Private_Car_v", "clause C4"]]}

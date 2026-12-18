@@ -6,3 +6,4 @@ __pycache__/
 *.pyc
 answers.jsonl
 .DS_Store
+answers_*.jsonl
