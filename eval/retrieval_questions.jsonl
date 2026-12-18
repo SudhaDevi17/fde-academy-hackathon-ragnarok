@@ -22,3 +22,15 @@
 {"id": "R22", "question": "Must one of the photographs for a photo assessment show the odometer?", "deciding": [["Circular_LS-CL-2025-22", "paragraph 2"]]}
 {"id": "R23", "question": "What compulsory deductible applies to an 1,800 cc car on a policy that began in June 2025?", "deciding": [["Policy_Wording_Private_Car_v3", "Schedule B"]]}
 {"id": "R24", "question": "Consumables add-on mein engine oil ka paisa milega kya?", "deciding": [["Addon_Covers_Wording", "clause K1"], ["Policy_Wording_Private_Car_v", "clause C4"]]}
+{"id": "R25", "kind": "scan", "question": "Which circular raised the photo assessment limit to 75,000 rupees for collision claims?", "deciding": [["Circular_LS-CL-2026-33", "paragraph 1"]]}
+{"id": "R26", "kind": "scan", "question": "For heavy-rainfall losses in Satara in late November 2026, how long may the customer take to report the claim?", "deciding": [["Circular_LS-CL-2026-41", "paragraph 2"]]}
+{"id": "R27", "kind": "scan", "question": "Up to what payable amount can a Claims Executive approve flood claims in Region West-3 in December 2026?", "deciding": [["Circular_LS-CL-2026-44", "paragraph 2"]]}
+{"id": "R28", "kind": "scan", "question": "Whom did Vikram Bose authorise in writing to receive information about his claim?", "deciding": [["Authorisation_CL-26-0002846_scan", "*"]]}
+{"id": "R29", "kind": "image", "question": "What damage did the surveyor note on the Hyundai i20 inspected at garage G-147 in Coimbatore?", "deciding": [["SV-26-0002811_field_note", "*"]]}
+{"id": "R30", "kind": "image", "question": "What estimate did the garage give for the Nexon hit from behind by a tempo near Baner?", "deciding": [["chat_screenshot_CL-26-0001886", "*"]]}
+{"id": "R31", "kind": "image", "question": "In the revised Schedule A approved by the Product Committee, what rate applies to rubber, nylon and plastic parts?", "deciding": [["Rate_Card_Addendum_RC-2027-01", "*"]]}
+{"id": "R32", "kind": "audio", "question": "What did Rajesh Mehta complain about when he called the helpline about his Nexon claim?", "deciding": [["helpline_recording_0412", "*"]]}
+{"id": "R33", "kind": "spreadsheet", "question": "What multiplier applies to labour rates for a tier 2 city?", "deciding": [["Labour_Rate_Card_2026", "sheet Multipliers"]]}
+{"id": "R34", "kind": "spreadsheet", "question": "Up to what payable amount may a Claims Manager approve, according to the rate tables?", "deciding": [["Rate_Tables", "sheet Approval_limits"], ["Claims_Desk_SOP.docx", "section 5"]]}
+{"id": "R35", "kind": "word", "question": "Which fraud signals make the desk raise the fraud flag on a claim?", "deciding": [["04_Claims_Desk_SOP", "section 7"]]}
+{"id": "R36", "kind": "word", "question": "How often must the desk update a customer while their claim is still open?", "deciding": [["04_Claims_Desk_SOP", "section 6"]]}

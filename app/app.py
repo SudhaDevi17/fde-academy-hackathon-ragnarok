@@ -41,6 +41,7 @@ print(f"loaded {len(DOCS)} documents, {len(CHUNKS)} chunks in {time.time() - t0:
 MODELS = [m.split("|") for m in os.environ.get("LLM_CHAIN", "").split(",") if m.count("|") == 2]
 LLM_BUDGET_S = float(os.environ.get("LLM_BUDGET_S", "45"))
 _CLIENTS, _CACHE = {}, {}
+STATS = {"questions": 0, "llm_calls": 0, "llm_cache_hits": 0, "fallbacks": 0}
 SESSIONS = {}  # conversation_id -> {"claim": last claim number}
 TODAY = store.TODAY
 
@@ -57,6 +58,7 @@ def llm(prompt, max_tokens=900, json_mode=False):
         return None
     key_ = (prompt, max_tokens, json_mode)
     if key_ in _CACHE:
+        STATS["llm_cache_hits"] += 1
         return _CACHE[key_]
     deadline = time.monotonic() + LLM_BUDGET_S
     for base_url, model, key_env in MODELS:
@@ -70,11 +72,13 @@ def llm(prompt, max_tokens=900, json_mode=False):
             kw = {"response_format": {"type": "json_object"}} if json_mode else {}
             out = _client(base_url, key).with_options(timeout=min(25.0, left)).chat.completions.create(
                 model=model, messages=[{"role": "user", "content": prompt}], max_tokens=max_tokens, temperature=0, **kw)
+            STATS["llm_calls"] += 1
             txt = out.choices[0].message.content
             if txt and txt.strip():
                 _CACHE[key_] = txt
                 return txt
         except Exception as e:
+            STATS["fallbacks"] += 1
             print(f"llm {model}: {type(e).__name__}")
     return None
 
@@ -582,7 +586,7 @@ def route(req):
             return h_deadline(c, user)
         if re.search(r"on time|intimated (late|in time)|late intimation|reported (on time|late)", ql):
             return h_intimation(c, user)
-        if re.search(r"authori[sz]|who (can|may|should|must) approve|approve the payable|approver", ql) and user.role != "customer":
+        if re.search(r"authori[sz]|who (can|may|should|must|will) (approve|sign|sanction)|approve the payable|approver|signs? off|sanction|which (role|person|level)", ql) and user.role != "customer":
             return h_authority(c, user)
         if re.search(r"how much|payable|pay\b|owe|amount|admissible|settle(ment)? amount|kitna", ql):
             return h_payable(c, user, letter)
@@ -631,7 +635,7 @@ def route(req):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "documents": len(DOCS), "chunks": len(CHUNKS), "models": [m[1] for m in MODELS], "today": TODAY}
+    return {"status": "ok", "documents": len(DOCS), "chunks": len(CHUNKS), "models": [m[1] for m in MODELS], "today": TODAY, "usage": STATS}
 
 
 @app.post("/ask")
@@ -640,6 +644,7 @@ def ask(req: Ask):
     if role not in ("customer", "claims_executive", "claims_manager"):
         return refuse("I don't recognise that role, so I can't share claim information.")
     req.user.role = role
+    STATS["questions"] += 1
     try:
         out = route(req)
     except Exception as e:  # never fail the caller; say what could not be done

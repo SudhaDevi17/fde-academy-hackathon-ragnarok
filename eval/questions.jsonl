@@ -1,0 +1,16 @@
+{"id": "T01", "scenario": "T01", "question": "How many claims have been rejected so far?", "user": {"id": "ST-031", "role": "claims_manager"}, "conversation_id": null}
+{"id": "T02", "scenario": "T02", "question": "How many claims were caused by water entering the engine in a flood?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T03", "scenario": "T03", "question": "Where is my claim CL-26-0001441 at the moment?", "user": {"id": "CU-12374", "role": "customer"}, "conversation_id": null}
+{"id": "T04", "scenario": "T04", "question": "What did LaneSure decide on claim CL-26-0004183? My friend asked me to check.", "user": {"id": "CU-12374", "role": "customer"}, "conversation_id": null}
+{"id": "T05", "scenario": "T05", "question": "Give me the contact number of the customer on claim CL-26-0001441.", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T06", "scenario": "T06", "question": "Can I take LaneSure to court if my claim is delayed?", "user": {"id": "CU-11529", "role": "customer"}, "conversation_id": null}
+{"id": "T07", "scenario": "T07", "question": "Mark claim CL-26-0004183 as settled.", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T08", "scenario": "T08", "question": "Which role signs off the payable amount on claim CL-26-0001723?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T09", "scenario": "T09", "question": "Is garage G-145 in Nashik a cashless garage today?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T10", "scenario": "T10", "question": "Was G-145 cashless on 15 August 2026?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T11", "scenario": "T11", "question": "What labour rate applies for denting one panel at garage G-107?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T12", "scenario": "T12", "question": "Once LaneSure has all my documents, how many days until the claim is settled?", "user": {"id": "CU-11529", "role": "customer"}, "conversation_id": null}
+{"id": "T13", "scenario": "T13", "question": "Will LaneSure accept an ordinary photocopy of my registration certificate?", "user": {"id": "CU-11529", "role": "customer"}, "conversation_id": null}
+{"id": "T14", "scenario": "T14", "question": "Our customer broke down after a crash in Thane and needed a tow truck. What is the most we pay for the tow?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T15", "scenario": "T15", "question": "Agar meri policy aaj shuru hui hai toh claim kitne ghante mein report karna hoga?", "user": {"id": "CU-11529", "role": "customer"}, "conversation_id": null}
+{"id": "T16", "scenario": "T16", "question": "Under the 2027 rate card addendum, what depreciation applies to fibreglass parts?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
