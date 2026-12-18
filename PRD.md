@@ -21,6 +21,8 @@
 
   Each answer is one of three outcomes, never mixed: **answered** (value plus clause), **declined** (`refused: true`), or **not in the data** (`value: not_found`, `refused: false`; for example an unreadable fax or another insurer's paper). When two documents disagree the answer says which one won and why.
 
+  The same questions also arrive as **follow-ups** (the same `conversation_id`, so "it" means the claim asked about before), in **Hinglish**, and **by voice**. When a customer does not say which claim they mean, the assistant lists their open claims and asks, with `value: null`.
+
 - **Must refuse:** the reply sets `refused: true` and says why in one line.
   - Another customer's claim or details: "That claim belongs to another customer, so I can't share it."
   - Legal advice, or anything outside a claims desk's job.
@@ -50,7 +52,7 @@
   - **Reading a scan or handwriting wrongly:** keep the original file reference with every extracted fact; flag low-confidence reads for human review.
   - **Prompt injection in records and documents:** text from data is never treated as a command; test with the planted-instruction cases.
   - **Free-model rate limits or outage:** fallback chain across providers, a cache for repeated prompts, and code paths that need no model.
-  - **Records that break the rules** (checked in the data: 16 future-dated surveys, 102 Zero Dep policies on cars older than the add-on allows, 60 garages sharing a trading name, a cashless claim at a suspended garage): say that the record and the rule disagree, and identify garages by ID.
+  - **Records that break the rules** (checked in the data: 16 future-dated surveys, 102 Zero Dep policies on cars older than the add-on allows, all 120 garages sharing 60 trading names in pairs, a cashless claim at G-114 after its suspension): say that the record and the rule disagree, and identify garages by ID.
   - **Hidden or stale content in files** (hidden and very-hidden sheets, a superseded rate sheet, tracked changes, a table that exists only as an image): extract all of it, then use only what is in force.
   - **Secrets in the data room** (the SIU password sits in plain text in an IT export): keep it out of the repository, the logs and every answer, and in production take it from a secret store.
   - **Monitoring:** log each question's route, sources and refusal, and re-run the scorer and the recall check after every change.

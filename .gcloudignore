@@ -1,0 +1,13 @@
+# Files gcloud must not upload with "gcloud run deploy --source ." (keys stay local)
+.gcloudignore
+.git
+.gitignore
+app/.env
+.env
+**/.env
+.venv
+**/__pycache__
+*.pyc
+answers.jsonl
+/RAGnarok_Participant_Pack.pdf
+.DS_Store

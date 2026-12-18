@@ -1,0 +1,12 @@
+# Keep secrets and local clutter out of the container image
+app/.env
+.env
+**/.env
+.git
+.venv
+**/__pycache__
+*.pyc
+answers.jsonl
+/RAGnarok_Participant_Pack.pdf
+screenshots
+.DS_Store
