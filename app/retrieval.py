@@ -94,14 +94,17 @@ class Index:
                 x = self.find(c.doc.name, "Schedule A")
                 if x:
                     out.append(x)
-        if c.doc.kind != "wording" and re.search(r"Schedule ([A-C]) of (?:the )?(?:policy )?wording", t):
-            sch = re.search(r"Schedule ([A-C]) of (?:the )?(?:policy )?wording", t).group(1)
-            for name in sorted(self.by_doc, reverse=True):  # newest wording first
-                if "Policy_Wording" in name:
-                    x = self.find(name, f"Schedule {sch}")
-                    if x:
-                        out.append(x)
-                        break
+        if c.doc.kind != "wording":
+            # "Schedule A of the wording", "clause F1 of the governing wording": follow to the newest wording,
+            # the one in force today; the answer prompt names which version governs older policies
+            refs = [f"Schedule {s}" for s in re.findall(r"Schedule ([A-C]) of (?:the )?(?:policy )?wording", t)]
+            refs += [f"clause {s}" for s in re.findall(
+                r"clause ([A-H]\d{1,2}[A-Z]?)(?: limit)? of (?:the |your )?(?:governing |policy )?wording", t)]
+            newest = next((n for n in sorted(self.by_doc, reverse=True) if "Policy_Wording" in n), None)
+            for ref in dict.fromkeys(refs) if newest else []:
+                x = self.find(newest, ref)
+                if x:
+                    out.append(x)
         for term, dc in self.defs.items():
             if term in t.lower() and dc is not c:
                 out.append(dc)
@@ -166,7 +169,7 @@ class Index:
                         if y.cid not in seen:
                             seen.add(y.cid)
                             extra.append(y)
-        for c in top[:5] + extra[:]:
+        for c in top + extra[:]:
             for x in self.links(c):
                 if x.cid not in seen and len(extra) < 10:
                     seen.add(x.cid)
