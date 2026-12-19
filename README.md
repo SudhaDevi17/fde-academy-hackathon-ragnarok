@@ -19,27 +19,17 @@ An assistant for LaneSure's motor claims desk that answers customers, claims exe
 
 ## How it works
 
-```mermaid
-flowchart LR
-    Q([Customer · Executive · Manager]) --> API["POST /ask<br/>FastAPI"]
-    API --> G["Guard<br/>role, ownership, written authorisation,<br/>refusals"]
-    G --> RT{"Router<br/>claim, policy and garage IDs,<br/>key words"}
-    RT -->|amounts| CALC["Payout calculator<br/>clause C8, C7, N1-N3, C4A"]
-    RT -->|who approves, on time, survey| RULES["Rules engine<br/>SOP limits, circulars by region and date,<br/>endorsements, relief periods"]
-    RT -->|cashless on a date| GAR["Garage timeline<br/>register + 50 bulletins"]
-    RT -->|counts| SQL["Text-to-SQL<br/>SELECT only, read-only DB,<br/>role filter"]
-    RT -->|status, contacts, remarks, SIU| DB[("Claims database<br/>SQLite, read-only")]
-    RT -->|rules in documents| RET["Retrieval<br/>status filter, BM25, authority boost,<br/>duplicates collapsed, links followed"]
-    RET --> LLM["Answer writer<br/>gpt-oss-120b → 20b → Gemini Flash"]
-    CALC & RULES & GAR & SQL & DB & LLM --> OUT["Output guard<br/>value, sources, refused set by code;<br/>phone, email, Aadhaar masked"]
-    subgraph Ingestion, at start-up
-      F["About 100 files"] --> RD["Readers: PDF, scan, image, audio,<br/>Word XML, Excel formulas, CSV encodings"]
-      RD --> CH["Clause-level chunks with metadata<br/>kind, version, date, status, authority"]
-      RD -.once, cached by hash.-> V["Gemini Flash vision<br/>Groq Whisper"]
-    end
-    CH --> RET
-    CH --> RULES
-```
+![Architecture: a request passes the guard and the router, goes to one of five handlers, and returns through the output guard. Documents are read and indexed at start-up.](assets/architecture.svg)
+
+*Pink outlines call a model; everything else is plain code. The blue line carries the answer back: answer, value, sources, refused.*
+
+**Models: where each is used and why.** The fallback chain, the time budget inside the 60-second contract, and the media models used once.
+
+![Models: gpt-oss-120b, then gpt-oss-20b on Groq, then Gemini 2.5 Flash, inside a 45-second budget; Gemini vision and Groq Whisper read media once into a cache.](assets/models.svg)
+
+**Deployment on Google Cloud.**
+
+![Deployment: source built by Cloud Build, stored in Artifact Registry, run on Cloud Run in Mumbai with keys from Secret Manager; Cloud Run calls the model APIs and writes to Cloud Logging.](assets/deployment.svg)
 
 | Part | Where | What it does |
 |---|---|---|

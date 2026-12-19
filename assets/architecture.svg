@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 790" width="1320" height="790" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-label="A request passes a guard and a rule-based router, then goes to one of five handlers. Three handlers are plain code; text-to-SQL and retrieval feed a language model chain. An output guard masks personal data before the answer returns. Documents are read and indexed at start-up.">
+<rect width="1320" height="790" fill="#0a2540"/><defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f4f8ff"/></marker>
+<marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff5c8a"/></marker>
+</defs>
+
+<g fill="none" stroke="#f4f8ff" stroke-width="1.5">
+
+<rect x="185" y="110" width="935" height="665" rx="16" stroke="#8fd3ff" stroke-dasharray="7 6"/>
+
+<rect x="700" y="16" width="230" height="60" rx="10"/>
+
+<rect x="20" y="250" width="145" height="150" rx="10"/>
+
+<rect x="210" y="260" width="130" height="110" rx="10"/>
+<rect x="365" y="260" width="130" height="110" rx="10"/>
+
+<rect x="530" y="150" width="200" height="56" rx="10"/>
+<rect x="530" y="220" width="200" height="56" rx="10"/>
+<rect x="530" y="290" width="200" height="56" rx="10"/>
+<rect x="530" y="360" width="200" height="56" rx="10" stroke="#ff5c8a"/>
+<rect x="530" y="430" width="200" height="56" rx="10" stroke="#ff5c8a"/>
+
+<rect x="765" y="430" width="175" height="115" rx="10" stroke="#ff5c8a" stroke-width="2.5"/>
+
+<rect x="985" y="265" width="120" height="130" rx="10"/>
+
+<rect x="1150" y="440" width="155" height="140" rx="10" stroke="#ff5c8a" stroke-width="2.5"/>
+
+<rect x="210" y="605" width="170" height="70" rx="10"/>
+<rect x="210" y="690" width="170" height="65" rx="10" stroke="#ff5c8a"/>
+<rect x="420" y="605" width="230" height="150" rx="10"/>
+<rect x="690" y="605" width="230" height="150" rx="10"/>
+<rect x="960" y="605" width="145" height="150" rx="10"/>
+
+
+<line x1="815" y1="76" x2="815" y2="108" marker-end="url(#a)"/>
+<line x1="165" y1="300" x2="208" y2="300" marker-end="url(#a)"/>
+<line x1="340" y1="315" x2="363" y2="315" marker-end="url(#a)"/>
+<polyline points="495,315 512,315"/>
+<line x1="512" y1="178" x2="512" y2="458"/>
+<line x1="512" y1="178" x2="528" y2="178" marker-end="url(#a)"/>
+<line x1="512" y1="248" x2="528" y2="248" marker-end="url(#a)"/>
+<line x1="512" y1="318" x2="528" y2="318" marker-end="url(#a)"/>
+<line x1="512" y1="388" x2="528" y2="388" marker-end="url(#a)"/>
+<line x1="512" y1="458" x2="528" y2="458" marker-end="url(#a)"/>
+
+<line x1="730" y1="178" x2="960" y2="178"/>
+<line x1="730" y1="248" x2="960" y2="248"/>
+<line x1="730" y1="318" x2="960" y2="318"/>
+<line x1="730" y1="388" x2="960" y2="388"/>
+<line x1="730" y1="458" x2="763" y2="458" marker-end="url(#a)"/>
+<line x1="940" y1="480" x2="960" y2="480"/>
+<line x1="960" y1="178" x2="960" y2="480"/>
+<line x1="960" y1="330" x2="983" y2="330" marker-end="url(#a)"/>
+
+<polyline points="1045,265 1045,130 92,130 92,248" marker-end="url(#a)" stroke="#8fd3ff"/>
+
+<line x1="940" y1="525" x2="1148" y2="525" stroke="#ff5c8a" stroke-width="2" marker-end="url(#p)"/>
+
+<line x1="380" y1="640" x2="418" y2="640" marker-end="url(#a)"/>
+<line x1="380" y1="722" x2="418" y2="722" marker-end="url(#a)"/>
+<line x1="650" y1="680" x2="688" y2="680" marker-end="url(#a)"/>
+<line x1="710" y1="605" x2="710" y2="488" marker-end="url(#a)"/>
+</g>
+
+<g fill="#f4f8ff" font-size="12" text-anchor="middle">
+<text x="185" y="100" text-anchor="start" fill="#8fd3ff" font-size="13" font-weight="600">Google Cloud Run · asia-south1 (Mumbai) · 1 instance · FastAPI</text>
+
+<text x="815" y="41" font-size="14" font-weight="700">Secret Manager</text>
+<text x="815" y="61">Groq + Google keys · SIU password</text>
+<text x="825" y="97" text-anchor="start" fill="#8fd3ff" font-size="11">env at start</text>
+
+<text x="92" y="276" font-size="14" font-weight="700">People</text>
+<text x="92" y="300">Customer</text>
+<text x="92" y="320">Claims Executive</text>
+<text x="92" y="340">Claims Manager</text>
+<text x="92" y="374" fill="#8fd3ff" font-size="11">JSON or voice page</text>
+<text x="187" y="290" font-size="11" fill="#8fd3ff">/ask</text>
+
+<text x="275" y="288" font-size="14" font-weight="700">1 · Guard</text>
+<text x="275" y="310">role, ownership,</text>
+<text x="275" y="328">written authorisation,</text>
+<text x="275" y="346">refusals</text>
+<text x="275" y="362" fill="#8fd3ff" font-size="11">no model</text>
+
+<text x="430" y="288" font-size="14" font-weight="700">2 · Router</text>
+<text x="430" y="310">claim, policy and</text>
+<text x="430" y="328">garage IDs,</text>
+<text x="430" y="346">key words</text>
+<text x="430" y="362" fill="#8fd3ff" font-size="11">no model</text>
+
+<text x="630" y="174" font-size="14" font-weight="700">Rules engine</text>
+<text x="630" y="194">payout, approver, on time</text>
+<text x="630" y="244" font-size="14" font-weight="700">Garage timeline</text>
+<text x="630" y="264">register + 50 bulletins</text>
+<text x="630" y="314" font-size="14" font-weight="700">Database lookups</text>
+<text x="630" y="334">SQLite, read-only</text>
+<text x="630" y="384" font-size="14" font-weight="700">Text-to-SQL</text>
+<text x="630" y="404">model writes one SELECT</text>
+<text x="630" y="454" font-size="14" font-weight="700">Retrieval</text>
+<text x="630" y="474">filter · BM25 · follow links</text>
+
+<text x="845" y="150" fill="#8fd3ff" font-size="11">answer · value · sources · refused</text>
+
+<text x="852" y="455" font-size="14" font-weight="700">Answer writer</text>
+<text x="852" y="477">gpt-oss-120b</text>
+<text x="852" y="495">→ gpt-oss-20b</text>
+<text x="852" y="513">→ Gemini 2.5 Flash</text>
+<text x="852" y="535" fill="#8fd3ff" font-size="11">one 45 s budget · JSON</text>
+
+<text x="1045" y="290" font-size="14" font-weight="700">3 · Output guard</text>
+<text x="1045" y="314">masks Aadhaar,</text>
+<text x="1045" y="332">phone, email</text>
+<text x="1045" y="354">code sets value,</text>
+<text x="1045" y="372">sources, refused</text>
+
+<text x="1045" y="516" fill="#ff5c8a" font-size="11" font-weight="600">model call</text>
+<text x="1227" y="466" font-size="14" font-weight="700">Model APIs</text>
+<text x="1227" y="484" fill="#8fd3ff" font-size="11">free tiers</text>
+<text x="1227" y="510">Groq</text>
+<text x="1227" y="530">Google AI Studio</text>
+<text x="1227" y="556" fill="#8fd3ff" font-size="11">one OpenAI-style client</text>
+
+<text x="210" y="592" text-anchor="start" fill="#8fd3ff" font-size="13" font-weight="600">At start-up, about 2 s, no model</text>
+<text x="295" y="635" font-size="14" font-weight="700">Data room</text>
+<text x="295" y="656">about 100 files</text>
+<text x="295" y="716" font-size="14" font-weight="700">Media cache</text>
+<text x="295" y="738" font-size="11">read once by Gemini, Whisper</text>
+
+<text x="535" y="633" font-size="14" font-weight="700">Readers + tagging</text>
+<text x="535" y="657">PDF, protected PDF, Word XML,</text>
+<text x="535" y="675">every Excel sheet, CSV</text>
+<text x="535" y="701">status · version · authority</text>
+<text x="535" y="719">cut at clause boundaries</text>
+
+<text x="805" y="633" font-size="14" font-weight="700">In-memory index</text>
+<text x="805" y="657">703 clause chunks</text>
+<text x="805" y="675">for retrieval</text>
+<text x="805" y="701">rates and limits parsed</text>
+<text x="805" y="719">for the rules engine</text>
+<text x="718" y="560" text-anchor="start" fill="#8fd3ff" font-size="11">searched</text>
+
+<text x="1032" y="633" font-size="14" font-weight="700">In memory</text>
+<text x="1032" y="657">conversation</text>
+<text x="1032" y="675">follow-ups</text>
+<text x="1032" y="699">prompt cache</text>
+<text x="1032" y="723" fill="#8fd3ff" font-size="11">why 1 instance</text>
+</g>
+</svg>
