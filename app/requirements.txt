@@ -7,3 +7,4 @@ openai==3.74.0
 openpyxl==3.1.5
 pillow==13.0.0
 cryptography==51.0.1
+sarvamai==0.1.51

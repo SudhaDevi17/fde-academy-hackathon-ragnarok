@@ -57,6 +57,9 @@ button.small{font-weight:400;font-size:14px;min-height:40px;padding:0 12px;backg
 .toggle{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);margin:0}
 .toggle input{width:18px;height:18px}
 .hint{font-size:12px;color:var(--muted);margin-left:auto}
+select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);min-height:40px}
+.spoken{background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+.spoken small{display:block;color:var(--muted);font-size:12px;margin-bottom:2px}
 .status{min-height:22px;font-size:14px;color:var(--muted);margin-top:8px}
 .answer{border-left:4px solid var(--sky);padding-left:14px;margin-top:6px}
 .answer.refused{border-color:var(--pink)}
@@ -110,6 +113,8 @@ footer{color:var(--muted);font-size:13px;padding-bottom:28px}
         <button class="primary" id="ask">Ask</button>
         <button class="mic" id="mic" title="Speak your question"><span class="m" aria-hidden="true">●</span><span id="micLabel">Speak</span></button>
         <label class="toggle"><input type="checkbox" id="speak" checked> Read answers aloud</label>
+        <label class="toggle" for="lang">in</label>
+        <select id="lang" aria-label="Voice language"><option value="en-IN">English</option><option value="hi-IN">हिन्दी Hindi</option><option value="te-IN">తెలుగు Telugu</option></select>
         <span class="hint">Ctrl or ⌘ + Enter to ask</span>
       </div>
       <div class="status" id="status" aria-live="polite"></div>
@@ -191,26 +196,53 @@ async function ask() {
     $("status").textContent = "";
     $("history").insertAdjacentHTML("afterbegin", `<div class="turn"><div class="who">${esc(ROLE_NAME[role])} ${esc($("uid").value)}</div><div class="q">${esc(q)}</div><div class="a">${j.refused ? "Declined. " : ""}${esc(j.answer).slice(0, 220)}</div></div>`);
     $("historyBox").hidden = false;
-    if ($("speak").checked && "speechSynthesis" in window) {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(j.answer); u.lang = "en-IN"; speechSynthesis.speak(u);
-    }
+    if ($("speak").checked) say(j.answer);
   } catch (e) { $("status").textContent = "Could not reach the assistant. Try again in a moment."; }
   busy = false; $("ask").disabled = false;
 }
 $("ask").onclick = ask;
+
+// Voice out: Sarvam (translate + Bulbul) through /speak; the browser's own voice if that is unavailable
+const LANG_NAME = {"en-IN": "English", "hi-IN": "Hindi", "te-IN": "Telugu"};
+let player = null, sayId = 0;
+function stopVoice() { sayId++; if (player) { player.pause(); player = null; } if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+function browserSay(text, lang) {
+  if (!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; speechSynthesis.speak(u);
+}
+async function say(answer) {
+  stopVoice(); const id = sayId, lang = $("lang").value;
+  $("status").textContent = "Preparing voice…";
+  try {
+    const r = await fetch("/speak", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: answer, lang }) });
+    if (!r.ok) throw new Error(r.status);
+    const v = await r.json();
+    if (id !== sayId) return;
+    if (lang !== "en-IN") {
+      const box = document.querySelector(".answer .text");
+      if (box) box.insertAdjacentHTML("beforebegin", `<div class="spoken" lang="${esc(lang)}"><small>Spoken in ${esc(LANG_NAME[lang])} · Sarvam</small>${esc(v.text)}</div>`);
+    }
+    player = new Audio("data:audio/wav;base64," + v.audio);
+    $("status").textContent = "";
+    await player.play();
+  } catch (e) {
+    if (id !== sayId) return;
+    $("status").textContent = lang === "en-IN" ? "" : "Sarvam voice unavailable; reading in the browser's voice.";
+    browserSay(answer, lang);
+  }
+}
 $("q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ask(); } });
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (!SR) { $("mic").disabled = true; $("mic").title = "Voice input needs Chrome or Edge"; $("micLabel").textContent = "Voice needs Chrome"; }
 else {
-  const rec = new SR(); rec.lang = "en-IN"; rec.interimResults = false;
+  const rec = new SR(); rec.interimResults = false;
   rec.onresult = e => { $("q").value = e.results[0][0].transcript; ask(); };
   rec.onend = () => { $("mic").classList.remove("rec"); $("micLabel").textContent = "Speak"; if ($("status").textContent === "Listening…") $("status").textContent = ""; };
   rec.onerror = () => { $("status").textContent = "Voice input stopped."; };
   $("mic").onclick = () => {
     if ($("mic").classList.contains("rec")) { rec.stop(); return; }
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    stopVoice(); rec.lang = $("lang").value;
     rec.start(); $("mic").classList.add("rec"); $("micLabel").textContent = "Listening… tap to stop"; $("status").textContent = "Listening…";
   };
 }
@@ -219,7 +251,8 @@ fetch("/health").then(r => r.json()).then(h => {
   $("health").innerHTML = `<span class="pill"><span class="dot"></span>Live</span>
     <span class="pill"><b>${esc(h.documents)}</b> documents</span>
     <span class="pill"><b>${esc(h.chunks)}</b> clauses indexed</span>
-    <span class="pill">today <b>${esc(h.today)}</b></span>`;
+    <span class="pill">today <b>${esc(h.today)}</b></span>
+    <span class="pill">voice <b>${h.voice && h.voice.startsWith("sarvam") ? "Sarvam Bulbul" : "browser"}</b></span>`;
 }).catch(() => { $("health").innerHTML = '<span class="pill"><span class="dot off"></span>Service unreachable</span>'; });
 
 newConv(); setRole("claims_executive");

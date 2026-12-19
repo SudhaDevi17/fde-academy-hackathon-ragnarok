@@ -645,7 +645,57 @@ def route(req):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "documents": len(DOCS), "chunks": len(CHUNKS), "models": [m[1] for m in MODELS], "today": TODAY, "usage": STATS}
+    return {"status": "ok", "documents": len(DOCS), "chunks": len(CHUNKS), "models": [m[1] for m in MODELS], "today": TODAY,
+            "voice": "sarvam bulbul:v4-flash" if os.environ.get("SARVAM_API_KEY") else "browser", "usage": STATS}
+
+
+# ---------------- voice: Sarvam translation + Bulbul speech for the voice page ----------------
+VOICES = {"en-IN": "sanchita_en_insurance", "hi-IN": "ritu_hi_insurance", "te-IN": "kavitha_te_conversation"}
+_SPEAK_CACHE = {}
+_sarvam = None
+
+
+class Speak(BaseModel):
+    text: str
+    lang: str = "en-IN"
+
+
+@app.post("/speak")
+def speak(req: Speak):
+    """Say an answer aloud in English, Hindi or Telugu. The answer is translated first when needed.
+    Returns {text, audio (base64 wav), voice}; 503 without a Sarvam key, and the page then uses the browser's voice."""
+    global _sarvam
+    from fastapi.responses import JSONResponse
+    if req.lang not in VOICES:
+        return JSONResponse({"error": "language must be en-IN, hi-IN or te-IN"}, status_code=400)
+    if not os.environ.get("SARVAM_API_KEY"):
+        return JSONResponse({"error": "voice service not configured"}, status_code=503)
+    text = re.sub(r"\s+", " ", req.text).strip()[:1200]
+    if not text:
+        return JSONResponse({"error": "no text"}, status_code=400)
+    key = (text, req.lang)
+    if key in _SPEAK_CACHE:
+        return _SPEAK_CACHE[key]
+    try:
+        if _sarvam is None:
+            from sarvamai import SarvamAI
+            _sarvam = SarvamAI(api_subscription_key=os.environ["SARVAM_API_KEY"])
+        opts = {"timeout_in_seconds": 20}
+        said = text
+        if req.lang != "en-IN":
+            said = _sarvam.text.translate(input=text, source_language_code="en-IN", target_language_code=req.lang,
+                                          model="sarvam-translate:v1", mode="formal", numerals_format="international",
+                                          request_options=opts).translated_text
+        tts = _sarvam.text_to_speech.convert(text=said[:1500], language_code=req.lang, speaker=VOICES[req.lang],
+                                             model="bulbul:v4-flash", request_options=opts)
+        out = {"text": said, "audio": "".join(tts.audios), "voice": VOICES[req.lang]}
+    except Exception as e:
+        print("speak error:", type(e).__name__)
+        return JSONResponse({"error": "voice service unavailable"}, status_code=502)
+    if len(_SPEAK_CACHE) > 200:
+        _SPEAK_CACHE.clear()
+    _SPEAK_CACHE[key] = out
+    return out
 
 
 @app.post("/ask")
