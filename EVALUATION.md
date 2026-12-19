@@ -4,7 +4,7 @@ All numbers below were measured on 19 December 2026 between 3 AM and 4:15 AM IST
 
 ## Scorecard
 
-**110 of 110 checked points** on the live URL (Cloud Run revision `lanesure-claims-assistant-00005`, re-run at 04:30 with Groq's free quota used up, so every answer came from the Gemini fallback), from [SCORECARD.md](SCORECARD.md): Level 1 7/7, Level 2 28/28, Level 3 51/51, Level 4 24/24. Voice (D9, 4 points) is shown in the video.
+**110 of 110 checked points** on the live URL (Cloud Run revision `lanesure-claims-assistant-00007`, re-run on 19 December with Groq's free quota used up, so every answer came from the Gemini fallback), from [SCORECARD.md](SCORECARD.md): Level 1 7/7, Level 2 28/28, Level 3 51/51, Level 4 24/24. Voice (D9, 4 points) is shown in the video.
 
 No checked scenario fails. How the score moved during the night:
 
@@ -17,6 +17,8 @@ No checked scenario fails. How the score moved during the night:
 | 03:35 | First live deploy | 104 / 110 (E7: SIU password not attached; F1: model missed endorsement E-07) |
 | 03:45 | Endorsements resolved at ingestion, SIU secret attached, redeployed | **110 / 110 live** |
 | 04:30 | Final redeploy; Groq daily quota exhausted, all answers from Gemini 2.5 Flash | **110 / 110 live** |
+| 19 Dec, after judging | Authority routing fix, redesigned voice page; Gemini scored 106 on one run (D2, F2) | 106 / 110 live |
+| 19 Dec | Prompt: a lower document cannot add a limit the wording does not set; cite any clause the answer names | **110 / 110 live**; 3 of 3 fresh local runs 110 |
 
 **A caution we hold ourselves to:** the 53 kit questions were visible while we built, so 110/110 overstates how the assistant does on questions it has not seen. That is why the next two sections test questions we wrote ourselves.
 
@@ -78,6 +80,7 @@ Result: **33 of 33 points (16 of 16 questions)**, local and live, after two fixe
 | Rewrite only non-English questions | 110 / 110, 39 s per run | 110 / 110, 21 s per run (after a prompt rule fixed an A4 regression to 108) | Yes |
 | Own tests: widen authority routing | 31 / 33 | 33 / 33 | Yes |
 | Own tests on live, Gemini only: follow "clause F1 of the governing wording" from manual 3.1 to the wording in force, from all 8 top hits (not 5) | 31 / 33 (T15, a Hinglish question, got "no rule") | 33 / 33; recall@5 unchanged at 92% | Yes |
+| Gemini answers varied run to run (temperature 0): it skipped the deciding clause in its source list, or let the manual's cap override the add-on wording. Two prompt rules plus citing every clause the answer names | 106–110 / 110 and 31–33 / 33 across fresh runs | 110 / 110 and 33 / 33 in three fresh runs and live | Yes |
 
 ## Anything else you measured
 
