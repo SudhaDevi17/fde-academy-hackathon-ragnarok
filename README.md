@@ -7,7 +7,7 @@ An assistant for LaneSure's motor claims desk that answers customers, claims exe
 | | |
 |---|---|
 | Live assistant | https://lanesure-claims-assistant-992367484812.asia-south1.run.app/ask · try it at [/docs](https://lanesure-claims-assistant-992367484812.asia-south1.run.app/docs) or with voice at [/](https://lanesure-claims-assistant-992367484812.asia-south1.run.app/) |
-| Video walkthrough | [VIDEO LINK: add before 9 AM] |
+| Video walkthrough | [Watch on Google Drive (9:31)](https://drive.google.com/file/d/12U2W08r54ZDcPC05NFoJzAAc7ECSohx-/view?usp=drive_link) |
 | Team | Solo: SudhaDevi17 |
 | Score | **110 of 110** checked points on the live URL ([SCORECARD.md](SCORECARD.md)), plus voice (D9) in the video |
 
