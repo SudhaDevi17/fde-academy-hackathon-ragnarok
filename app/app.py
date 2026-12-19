@@ -586,7 +586,7 @@ def route(req):
             return h_deadline(c, user)
         if re.search(r"on time|intimated (late|in time)|late intimation|reported (on time|late)", ql):
             return h_intimation(c, user)
-        if re.search(r"authori[sz]|who (can|may|should|must|will) (approve|sign|sanction)|approve the payable|approver|signs? off|sanction|which (role|person|level)", ql) and user.role != "customer":
+        if re.search(r"authori[sz]|authority|\bwho\b.*\bapprov|approve (the )?payable|approver|signs? off|sanction|which (role|person|level)", ql) and user.role != "customer":
             return h_authority(c, user)
         if re.search(r"how much|payable|pay\b|owe|amount|admissible|settle(ment)? amount|kitna", ql):
             return h_payable(c, user, letter)
