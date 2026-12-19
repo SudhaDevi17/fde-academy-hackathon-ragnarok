@@ -13,3 +13,9 @@ answers.jsonl
 .DS_Store
 scenarios/key.jsonl
 answers_*.jsonl
+
+# local-only working files (diagrams, script, recordings)
+docs/
+assets/
+*.mov
+*.mp4
