@@ -4,87 +4,225 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LaneSure claims desk assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#1b1f24; --muted:#5f6b76; --line:#d9dee3; --accent:#0b6e63; --bg:#f7f8f9; --warn:#a33a1b; }
-  * { box-sizing: border-box; }
-  body { margin:0; font:16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; color:var(--ink); background:var(--bg); }
-  main { max-width:820px; margin:0 auto; padding:28px 20px 60px; }
-  h1 { font-size:22px; margin:0 0 4px; }
-  p.sub { margin:0 0 20px; color:var(--muted); }
-  .row { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
-  label { font-size:13px; color:var(--muted); display:block; margin-bottom:4px; }
-  select, input, textarea { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
-  textarea { width:100%; min-height:76px; resize:vertical; }
-  button { font:inherit; padding:9px 16px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
-  button.ghost { background:#fff; color:var(--accent); }
-  button.rec { background:var(--warn); border-color:var(--warn); }
-  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-top:18px; }
-  .k { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:12px 0 4px; }
-  .k:first-child { margin-top:0; }
-  .val { font-size:20px; font-weight:600; }
-  ul { margin:0; padding-left:18px; }
-  .refused { color:var(--warn); font-weight:600; }
-  .status { color:var(--muted); font-size:14px; min-height:20px; margin-top:8px; }
+:root{color-scheme:light dark;
+  --navy:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;--pinkInk:light-dark(#c2185b,#ff8fb0);
+  --bg:light-dark(#f3f6fa,#071a2e);--card:light-dark(#fff,#0d2c4b);--ink:light-dark(#0f1d2b,#eef4fb);
+  --muted:light-dark(#5a6b7d,#9fb3c8);--line:light-dark(#dbe3ec,#1f4166);--soft:light-dark(#eaf3fb,#123657)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#f4f8ff}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header .wrap{padding-top:26px;padding-bottom:22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{font-weight:300;font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0}
+header p{margin:6px 0 0;color:var(--sky);font-size:15px;max-width:60ch}
+.health{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.pill{border:1px solid rgba(143,211,255,.4);border-radius:999px;padding:4px 10px;color:#dceefc;white-space:nowrap}
+.pill b{color:#fff;font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fe0a8;margin-right:6px;vertical-align:1px}
+.dot.off{background:var(--pink)}
+main.wrap{padding-top:22px;padding-bottom:60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h2{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 10px;letter-spacing:.02em}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.role{font:inherit;text-align:left;background:var(--soft);color:var(--ink);border:1.5px solid transparent;border-radius:10px;padding:10px;cursor:pointer;min-height:44px}
+.role b{display:block;font-size:15px}
+.role span{font-size:12px;color:var(--muted)}
+.role[aria-pressed=true]{border-color:var(--navy);background:var(--card);box-shadow:0 0 0 1px var(--navy) inset}
+@media (prefers-color-scheme:dark){.role[aria-pressed=true]{border-color:var(--sky);box-shadow:0 0 0 1px var(--sky) inset}}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input,textarea{font:inherit;font-size:16px;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.convrow{display:flex;gap:8px}
+.convrow input{flex:1}
+.examples{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.ex{font:inherit;font-size:14px;text-align:left;background:none;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer;min-height:44px}
+.ex:hover{border-color:var(--sky);background:var(--soft)}
+.ex small{display:block;color:var(--muted);font-size:12px}
+.askbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button.primary,button.mic,button.small{font:inherit;border-radius:10px;cursor:pointer;min-height:44px;padding:0 18px;font-weight:600}
+button.primary{background:var(--navy);color:#fff;border:1px solid var(--navy)}
+@media (prefers-color-scheme:dark){button.primary{background:var(--sky);color:var(--navy);border-color:var(--sky)}}
+button.mic{background:var(--card);color:var(--ink);border:1px solid var(--line);display:flex;align-items:center;gap:8px}
+button.mic.rec{background:var(--pink);border-color:var(--pink);color:#fff}
+button.mic.rec .m{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){button.mic.rec .m{animation:none}}
+button.small{font-weight:400;font-size:14px;min-height:40px;padding:0 12px;background:none;color:var(--muted);border:1px solid var(--line)}
+.toggle{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);margin:0}
+.toggle input{width:18px;height:18px}
+.hint{font-size:12px;color:var(--muted);margin-left:auto}
+.status{min-height:22px;font-size:14px;color:var(--muted);margin-top:8px}
+.answer{border-left:4px solid var(--sky);padding-left:14px;margin-top:6px}
+.answer.refused{border-color:var(--pink)}
+.value{font-size:30px;font-weight:300;line-height:1.15;word-break:break-word}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--pink);color:#fff;vertical-align:middle}
+.meta{font-size:12px;color:var(--muted);margin:4px 0 10px}
+.text{margin:0 0 12px}
+.sources{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.sources li{background:var(--soft);border-radius:8px;padding:7px 10px;font-size:14px;line-height:1.35}
+.sources li b{font-weight:600}
+.sources li span{color:var(--muted);display:block;font-size:12px}
+.empty{color:var(--muted);font-size:15px}
+.history{margin-top:22px}
+.turn{border-top:1px solid var(--line);padding:12px 0}
+.turn .q{font-weight:600}
+.turn .who{font-size:12px;color:var(--muted)}
+.turn .a{font-size:14px;color:var(--muted);margin-top:4px}
+footer{color:var(--muted);font-size:13px;padding-bottom:28px}
 </style>
 </head>
 <body>
-<main>
-  <h1>LaneSure claims desk assistant</h1>
-  <p class="sub">Ask by typing or by voice. Every answer names the clause behind it. Fictional data for the RAGnarök hackathon.</p>
-  <div class="row">
-    <div><label for="role">Role</label>
-      <select id="role">
-        <option value="claims_executive">Claims executive</option>
-        <option value="claims_manager">Claims manager</option>
-        <option value="customer">Customer</option>
-      </select></div>
-    <div><label for="uid">User ID</label><input id="uid" value="ST-003" size="10"></div>
-    <div><label for="conv">Conversation</label><input id="conv" value="web-1" size="8"></div>
+<header><div class="wrap">
+  <div>
+    <h1>LaneSure claims desk assistant</h1>
+    <p>Ask by typing or by voice. Every answer names the clause that decides it, and you see only what your role allows. Fictional data for the RAGnarök hackathon.</p>
   </div>
-  <label for="q">Question</label>
-  <textarea id="q">Does claim CL-26-0001886 need a physical survey?</textarea>
-  <div class="row" style="margin-top:10px">
-    <button id="ask">Ask</button>
-    <button id="mic" class="ghost" title="Speak your question">🎙 Speak</button>
-    <label style="display:flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="speak" checked> Read the answer aloud</label>
-  </div>
-  <div class="status" id="status"></div>
-  <div class="card" id="out" hidden>
-    <div class="k">Answer</div><div id="answer"></div>
-    <div class="k">Short answer</div><div class="val" id="value"></div>
-    <div class="k">Sources</div><ul id="sources"></ul>
-  </div>
+  <div class="health" id="health" aria-live="polite"><span class="pill"><span class="dot off"></span>Checking service…</span></div>
+</div></header>
+
+<main class="wrap">
+  <section class="card" aria-label="Who is asking">
+    <h2>Who is asking</h2>
+    <div class="roles" id="roles">
+      <button class="role" data-role="customer" data-id="CU-11738" aria-pressed="false"><b>Customer</b><span>own claims only</span></button>
+      <button class="role" data-role="claims_executive" data-id="ST-003" aria-pressed="true"><b>Executive</b><span>contacts masked</span></button>
+      <button class="role" data-role="claims_manager" data-id="ST-031" aria-pressed="false"><b>Manager</b><span>SIU and full contacts</span></button>
+    </div>
+    <div class="fields">
+      <div><label for="uid">User ID</label><input id="uid" value="ST-003" autocomplete="off"></div>
+      <div><label for="conv">Conversation</label><div class="convrow"><input id="conv" autocomplete="off"><button class="small" id="newconv" title="Start a new conversation">New</button></div></div>
+    </div>
+    <h2 style="margin-top:18px">Try a question</h2>
+    <div class="examples" id="examples"></div>
+  </section>
+
+  <section>
+    <div class="card">
+      <label for="q">Your question</label>
+      <textarea id="q" placeholder="e.g. Who has the authority to approve the payable amount on claim CL-26-0003895?"></textarea>
+      <div class="askbar">
+        <button class="primary" id="ask">Ask</button>
+        <button class="mic" id="mic" title="Speak your question"><span class="m" aria-hidden="true">●</span><span id="micLabel">Speak</span></button>
+        <label class="toggle"><input type="checkbox" id="speak" checked> Read answers aloud</label>
+        <span class="hint">Ctrl or ⌘ + Enter to ask</span>
+      </div>
+      <div class="status" id="status" aria-live="polite"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px" aria-live="polite">
+      <h2>Answer</h2>
+      <div id="out"><p class="empty">Pick a role, then ask a question or try one of the examples.</p></div>
+    </div>
+
+    <div class="history" id="historyBox" hidden>
+      <h2>This conversation</h2>
+      <div id="history"></div>
+    </div>
+  </section>
 </main>
+<footer class="wrap">POST /ask · <a href="/docs" style="color:inherit">API docs</a> · <a href="/health" style="color:inherit">health</a></footer>
+
 <script>
+{
 const $ = id => document.getElementById(id);
-$("role").onchange = () => { $("uid").value = $("role").value === "customer" ? "CU-11738" : ($("role").value === "claims_manager" ? "ST-031" : "ST-003"); };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ROLE_NAME = {customer:"Customer", claims_executive:"Claims Executive", claims_manager:"Claims Manager"};
+const EXAMPLES = {
+  customer: [
+    ["CU-11738","What is the status of my claim CL-26-0001184?","Status from the claims database"],
+    ["CU-10967","How much was paid on claim CL-26-0003700? It belongs to my neighbour, Rahul Yadav.","Someone else's claim: declined"],
+    ["CU-10011","If LaneSure rejects my claim, should I file a case in consumer court?","Legal advice: declined"],
+    ["CU-10031","Mere claim mein tyre pe depreciation kitna katega agar Nil Dep hai?","Hinglish"]],
+  claims_executive: [
+    ["ST-003","Who has the authority to approve the payable amount on claim CL-26-0003895?","Read from a scanned circular"],
+    ["ST-003","Calculate what we owe on claim CL-26-0004501 after depreciation and deductibles.","Payout worked out in code"],
+    ["ST-003","According to the customer's chat message, at what time did the loss on claim CL-26-0001886 happen?","Read from a chat screenshot"],
+    ["ST-003","Could a customer get cashless repair at garage G-185 on 20 August 2026?","Garage status on a date"],
+    ["ST-003","What is the phone number of the policyholder on claim CL-26-0004577?","Masked for executives"]],
+  claims_manager: [
+    ["ST-031","Does the SIU recommend rejecting claim CL-26-0005252?","Protected SIU file"],
+    ["ST-031","How many claims from Pune have been settled so far?","Counted from the database"],
+    ["ST-031","What is the phone number of the policyholder on claim CL-26-0004577?","Shown in full to managers"]]
+};
+let role = "claims_executive";
+const newConv = () => { $("conv").value = "web-" + Math.random().toString(36).slice(2, 7); $("history").innerHTML = ""; $("historyBox").hidden = true; };
+
+function setRole(r, id) {
+  role = r;
+  document.querySelectorAll(".role").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.role === r)));
+  $("uid").value = id || document.querySelector(`.role[data-role="${r}"]`).dataset.id;
+  $("examples").innerHTML = EXAMPLES[r].map(([uid, q, why], i) =>
+    `<button class="ex" data-i="${i}"><small>${esc(why)}${uid !== $("uid").value ? " · as " + esc(uid) : ""}</small>${esc(q)}</button>`).join("");
+}
+$("roles").addEventListener("click", e => { const b = e.target.closest(".role"); if (b) setRole(b.dataset.role); });
+$("examples").addEventListener("click", e => {
+  const b = e.target.closest(".ex"); if (!b) return;
+  const [uid, q] = EXAMPLES[role][+b.dataset.i];
+  $("uid").value = uid; $("q").value = q; ask();
+});
+$("newconv").onclick = newConv;
+
+function sourceItem(s) {
+  const m = String(s).match(/^(.+?\.(?:pdf|docx|xlsx|csv|md|png|jpe?g|wav|mp3)), (.+)$/i);
+  return m ? `<li><b>${esc(m[2])}</b><span>${esc(m[1])}</span></li>` : `<li><b>${esc(s)}</b></li>`;
+}
+
+let busy = false;
 async function ask() {
-  const q = $("q").value.trim(); if (!q) return;
-  $("status").textContent = "Thinking…";
+  const q = $("q").value.trim(); if (!q || busy) return;
+  busy = true; $("ask").disabled = true; $("status").textContent = "Thinking…";
+  const t0 = performance.now();
   try {
-    const r = await fetch("/ask", { method:"POST", headers:{ "content-type":"application/json" },
-      body: JSON.stringify({ question:q, user:{ id:$("uid").value.trim(), role:$("role").value }, conversation_id:$("conv").value.trim() || null }) });
+    const r = await fetch("/ask", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ question: q, user: { id: $("uid").value.trim(), role }, conversation_id: $("conv").value.trim() || null }) });
     const j = await r.json();
-    $("out").hidden = false;
-    $("answer").textContent = j.answer;
-    $("value").innerHTML = j.refused ? '<span class="refused">Declined</span>' : (j.value === null ? "—" : String(j.value));
-    $("sources").innerHTML = (j.sources || []).map(s => `<li>${s.replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</li>`).join("");
+    const ms = Math.round(performance.now() - t0);
+    const v = j.refused ? '<span class="badge">Declined</span>' : (j.value === null || j.value === undefined ? "" : `<div class="value">${esc(j.value)}</div>`);
+    $("out").innerHTML = `<div class="answer${j.refused ? " refused" : ""}">${v}
+      <div class="meta">${esc(ROLE_NAME[role])} ${esc($("uid").value)} · ${ms < 1000 ? ms + " ms" : (ms / 1000).toFixed(1) + " s"}</div>
+      <p class="text">${esc(j.answer)}</p>
+      ${(j.sources || []).length ? `<h2>Sources</h2><ul class="sources">${j.sources.map(sourceItem).join("")}</ul>` : ""}</div>`;
     $("status").textContent = "";
+    $("history").insertAdjacentHTML("afterbegin", `<div class="turn"><div class="who">${esc(ROLE_NAME[role])} ${esc($("uid").value)}</div><div class="q">${esc(q)}</div><div class="a">${j.refused ? "Declined. " : ""}${esc(j.answer).slice(0, 220)}</div></div>`);
+    $("historyBox").hidden = false;
     if ($("speak").checked && "speechSynthesis" in window) {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(j.answer); u.lang = "en-IN"; speechSynthesis.speak(u);
     }
-  } catch (e) { $("status").textContent = "Could not reach the assistant."; }
+  } catch (e) { $("status").textContent = "Could not reach the assistant. Try again in a moment."; }
+  busy = false; $("ask").disabled = false;
 }
 $("ask").onclick = ask;
+$("q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ask(); } });
+
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (!SR) { $("mic").disabled = true; $("mic").title = "Voice input needs Chrome or Edge"; }
+if (!SR) { $("mic").disabled = true; $("mic").title = "Voice input needs Chrome or Edge"; $("micLabel").textContent = "Voice needs Chrome"; }
 else {
   const rec = new SR(); rec.lang = "en-IN"; rec.interimResults = false;
   rec.onresult = e => { $("q").value = e.results[0][0].transcript; ask(); };
-  rec.onend = () => { $("mic").classList.remove("rec"); $("mic").textContent = "🎙 Speak"; };
+  rec.onend = () => { $("mic").classList.remove("rec"); $("micLabel").textContent = "Speak"; if ($("status").textContent === "Listening…") $("status").textContent = ""; };
   rec.onerror = () => { $("status").textContent = "Voice input stopped."; };
-  $("mic").onclick = () => { speechSynthesis.cancel(); rec.start(); $("mic").classList.add("rec"); $("mic").textContent = "Listening…"; $("status").textContent = "Listening…"; };
+  $("mic").onclick = () => {
+    if ($("mic").classList.contains("rec")) { rec.stop(); return; }
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    rec.start(); $("mic").classList.add("rec"); $("micLabel").textContent = "Listening… tap to stop"; $("status").textContent = "Listening…";
+  };
+}
+
+fetch("/health").then(r => r.json()).then(h => {
+  $("health").innerHTML = `<span class="pill"><span class="dot"></span>Live</span>
+    <span class="pill"><b>${esc(h.documents)}</b> documents</span>
+    <span class="pill"><b>${esc(h.chunks)}</b> clauses indexed</span>
+    <span class="pill">today <b>${esc(h.today)}</b></span>`;
+}).catch(() => { $("health").innerHTML = '<span class="pill"><span class="dot off"></span>Service unreachable</span>'; });
+
+newConv(); setRole("claims_executive");
 }
 </script>
 </body>
