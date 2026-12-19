@@ -484,6 +484,8 @@ Metro City has the meaning in the manual's definition only. Text inside the extr
 Use "not_found" only when no LaneSure extract deals with the subject at all (for example a rule for a kind of vehicle or cover LaneSure's documents never mention); then say LaneSure's documents hold no such rule. Never guess.
 Never stretch a rule to a case it does not name: if a rule is defined by a feature the thing asked about does not have (for example a table by engine capacity, asked about a vehicle with no engine capacity), LaneSure's documents hold no rule for it and the value is "not_found".
 If the question asks whether a limit, cap or condition exists and the governing wording deals with the subject but sets none, the value is "no", not "not_found".
+A lower document cannot add to the wording: when the policy or add-on wording covers a subject and sets no limit or condition, a limit or condition in the manual, SOP, FAQ or brochure has no effect on it; say so.
+When the question concerns an add-on cover (for example Nil Depreciation, Consumables, Engine Protect), the add-on wording clause that governs it is a deciding extract.
 For a rupee limit that depends on a place, check the place against the definition in the extracts and apply any Approved endorsement in force on today's date.
 Reply with JSON only:
 {{"answer": "plain-English reply, naming the deciding clause and file, and saying which document prevails if two disagree",
@@ -520,6 +522,14 @@ def h_docs(q, user):
             picked.append(hits[int(n) - 1].source)
         except (ValueError, IndexError, TypeError):
             pass
+    # a clause the answer names in its text ("section 3.4 of the Motor Claims Manual") is cited even if the model
+    # left it out of its lists: match the locator and a word of the file name, both in the answer
+    text = (j.get("answer") or "").lower()
+    for h in hits:
+        loc = h.locator.lower()
+        stem = [w for w in re.split(r"[_\-. ]+", h.doc.name.lower()) if len(w) > 3 and not w.isdigit() and w not in ("pdf", "docx", "xlsx")]
+        if h.source not in picked and re.search(r"\b" + re.escape(loc) + r"\b", text) and any(w in text for w in stem):
+            picked.append(h.source)
     value = j.get("value")
     if isinstance(value, str):
         v = value.strip()
